@@ -140,6 +140,18 @@ export function ResearchModal({ isOpen, onClose, onSave, researchToEdit }: Resea
           </div>
 
           <div>
+            <label className="block font-mono text-xs text-text-secondary mb-1">RESEARCH DESCRIPTION *</label>
+            <textarea
+              rows={3}
+              required
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              className="w-full bg-bg-dark border border-bg-border rounded-xl p-3 text-sm font-sans"
+              placeholder="Summarize the research topic, its goals, and the problem it addresses..."
+            />
+          </div>
+
+          <div>
             <label className="block font-mono text-xs text-text-secondary mb-1">TECHNICAL APPROACH *</label>
             <textarea
               rows={3}
