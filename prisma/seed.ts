@@ -106,7 +106,7 @@ async function main() {
       architecture: 'Microservices architecture with decoupled frame extraction workers, speech transcription queues, and a vector DB semantic index.',
       results: 'Achieved sub-500ms query retrieval across 10+ hours of high-definition video feeds with 94.2% temporal pinpoint accuracy.',
       githubUrl: 'https://github.com/harish02022007-sudo/VideoSense-AI',
-      liveDemoUrl: 'https://videosense-ai.demo.app',
+      liveDemoUrl: 'https://myportfolio-beta-five-92.vercel.app/',
       images: JSON.stringify(['/images/projects/videosense-1.jpg', '/images/projects/videosense-2.jpg']),
       pipeline: JSON.stringify([
         { step: 'VIDEO', desc: 'Raw video stream ingestion' },

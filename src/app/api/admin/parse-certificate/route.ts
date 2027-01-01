@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthSession } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 
 const ALLOWED_MIME_TYPES = [
@@ -39,36 +38,17 @@ export async function POST(req: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    let publicUrl = '';
-    let safeFilename = `cert-${Date.now()}-${Math.random().toString(36).substring(2, 8)}${path.extname(file.name) || '.pdf'}`;
-
-    try {
-      const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
-      await mkdir(uploadsDir, { recursive: true });
-      const filePath = path.join(uploadsDir, safeFilename);
-      await writeFile(filePath, buffer);
-      publicUrl = `/uploads/${safeFilename}`;
-    } catch (fsErr) {
-      // Fallback for Vercel / serverless environment (read-only filesystem)
-      const base64 = buffer.toString('base64');
-      const mime = file.type || 'application/pdf';
-      publicUrl = `data:${mime};base64,${base64}`;
-    }
-
-    // Save record to MediaItem database table
-    try {
-      await db.mediaItem.create({
-        data: {
-          filename: safeFilename,
-          originalName: file.name,
-          mimeType: file.type,
-          size: file.size,
-          url: publicUrl,
-        },
-      });
-    } catch (dbErr) {
-      console.warn('Could not store MediaItem entry:', dbErr);
-    }
+    const safeFilename = `cert-${Date.now()}-${Math.random().toString(36).substring(2, 8)}${path.extname(file.name) || '.pdf'}`;
+    const media = await db.mediaItem.create({
+      data: {
+        filename: safeFilename,
+        originalName: file.name,
+        mimeType: file.type,
+        size: file.size,
+        url: `data:${file.type};base64,${buffer.toString('base64')}`,
+      },
+      select: { filename: true },
+    });
 
     // Intelligent Certificate Auto-Detection & Parser Logic
     const rawName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
@@ -111,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      fileUrl: publicUrl,
+      fileUrl: `/api/public/media/${encodeURIComponent(media.filename)}`,
       detected: {
         title: detectedTitle,
         issuer: detectedIssuer,

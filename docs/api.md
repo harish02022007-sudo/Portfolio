@@ -15,6 +15,7 @@ Public endpoints return only content marked with `status: "PUBLISHED"`.
 - `GET /api/public/certifications`: Retrieves verified certification credentials.
 - `GET /api/public/social-links`: Retrieves enabled social channels.
 - `GET /api/public/settings`: Retrieves site visual and hero configurations.
+- `GET /api/public/media/[filename]`: Streams an uploaded media file or certificate for inline viewing.
 
 ## Admin Endpoints (Authenticated)
 Require valid `harish_admin_session` HTTP-Only cookie.
@@ -29,4 +30,5 @@ Require valid `harish_admin_session` HTTP-Only cookie.
 - `GET/POST /api/admin/skills`: List or create skills.
 - `GET/PUT/DELETE /api/admin/skills/[id]`: Manage single skill.
 - `POST /api/admin/reorder`: Reorders items in database (`entity`: `projects`, `skills`, `education`, `research`, etc.).
-- `POST /api/admin/media`: Uploads media file with MIME and size validation.
+- `GET/POST /api/admin/media`: Lists or uploads media files with MIME and size validation.
+- `POST /api/admin/parse-certificate`: Uploads a certificate and returns its public media URL with detected details.

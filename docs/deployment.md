@@ -21,8 +21,10 @@ NEXT_PUBLIC_API_URL="https://yourdomain.com"
 ## 3. Build & Migration Command
 Configure deployment build command:
 ```bash
-npx prisma generate && npx prisma db push && npm run build
+npm run build
 ```
+
+Uploaded media and certificates are stored in PostgreSQL, not the deployment filesystem, so they remain available across deployments.
 
 ## 4. Database Seeding (First Run)
 To populate Harish R's initial portfolio content in production:
